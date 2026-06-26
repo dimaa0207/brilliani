@@ -60,12 +60,20 @@ git push -u origin main
 
 ## Deploy (optional)
 
-Works out of the box on **Vercel** or **Netlify** — import the GitHub repo, framework preset **Vite**, build command `npm run build`, output `dist`. For Netlify, add a redirect so client-side routes work: create `public/_redirects` containing `/*  /index.html  200`.
+Deployed on **Netlify** from this GitHub repo. Build settings live in `netlify.toml` (build `npm run build`, publish `dist`, functions in `netlify/functions`, SPA + `/api` redirects). Pushing to `main` auto-redeploys.
+
+## Payments
+
+Checkout uses **Stripe** via a Netlify serverless function (`netlify/functions/create-checkout-session.js`). Follow **STRIPE_SETUP.md** to connect your account. Payments run on the deployed Netlify site (not local dev).
 
 ## Status / roadmap
 
-- [x] Homepage (hero, categories, value props, brand statement, product tabs, testimonials, blog, newsletter)
-- [x] Working cart & wishlist, shop/category/product pages
-- [ ] Full product detail (multiple images, real variants)
-- [ ] About / Delivery / Returns content
-- [ ] Backend: real products + checkout (Supabase + Stripe)
+- [x] Homepage (hero, trust bar, categories, brand statement, product tabs, testimonials, blog, newsletter)
+- [x] Working cart & wishlist (persist across refresh), shop/category/product pages
+- [x] Search, mobile-friendly product actions, accessible focus + Esc-to-close
+- [x] SEO: per-page titles, Open Graph tags, favicon
+- [x] Stripe checkout (test mode) + success page
+- [ ] Real products, prices, and photos
+- [ ] Go live on Stripe (live keys)
+- [ ] Server-side price validation + shipping rates
+- [ ] Connect newsletter to a real email provider (Mailchimp/Brevo)

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import TopBar from './TopBar';
 import Header from './Header';
 import Footer from './Footer';
+import AnnouncementBar from './AnnouncementBar';
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
@@ -23,6 +24,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <AnnouncementBar />
       <TopBar />
       <Header />
       <main className="flex-1">{children}</main>

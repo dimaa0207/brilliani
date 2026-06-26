@@ -7,8 +7,8 @@ export default {
         ivory: '#F6F2EC',      // page background
         sand: '#ECE4D8',       // alt section background
         ink: '#1C1A17',        // near-black text
-        muted: '#7A7268',      // secondary text
-        mauve: '#9B6A6C',      // accent (rose-taupe)
+        muted: '#645C52',      // secondary text (WCAG AA on ivory + sand)
+        mauve: '#8A4E50',      // accent (rose-taupe, WCAG AA)
         line: '#E0D6C8',       // hairline borders
         sale: '#B23A2E',       // sale price red
       },

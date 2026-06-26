@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { products, categories } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import useTitle from '../hooks/useTitle';
 
 export default function Shop() {
   const [cat, setCat] = useState('all');
   const [quickView, setQuickView] = useState(null);
+  useTitle('Магазин');
   const list = cat === 'all' ? products : products.filter((p) => p.category === cat);
 
   return (

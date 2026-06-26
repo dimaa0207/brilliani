@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import useTitle from '../hooks/useTitle';
 
 export default function Wishlist() {
   const { wishlist } = useStore();
   const [quickView, setQuickView] = useState(null);
+  useTitle('Бажане');
 
   if (wishlist.length === 0) {
     return (

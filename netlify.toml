@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+# Keep the frontend calling /api/... — route it to the Netlify function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA fallback: every other path serves the app (fixes refresh/direct-link 404s).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

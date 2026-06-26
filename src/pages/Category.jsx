@@ -3,10 +3,12 @@ import { useParams, Link } from 'react-router-dom';
 import { byCategory, catName } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
+import useTitle from '../hooks/useTitle';
 
 export default function Category() {
   const { slug } = useParams();
   const [quickView, setQuickView] = useState(null);
+  useTitle(catName(slug));
   const list = byCategory(slug);
 
   return (

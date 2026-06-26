@@ -6,6 +6,7 @@ import Category from './pages/Category';
 import Product from './pages/Product';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
+import Success from './pages/Success';
 import Info from './pages/Info';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/product/:slug" element={<Product />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/success" element={<Success />} />
         <Route path="/about" element={<Info title="Про нас" />} />
         <Route path="/delivery" element={<Info title="Доставка та оплата" />} />
         <Route path="/returns" element={<Info title="Повернення та обмін" />} />

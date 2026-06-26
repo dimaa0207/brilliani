@@ -1,9 +1,18 @@
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore, formatPrice } from '../context/StoreContext';
 
 export default function QuickViewModal({ product, onClose }) {
   const { addToCart, toggleWishlist, inWishlist } = useStore();
+
+  useEffect(() => {
+    if (!product) return;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [product, onClose]);
+
   if (!product) return null;
   const onSale = Boolean(product.salePrice);
 

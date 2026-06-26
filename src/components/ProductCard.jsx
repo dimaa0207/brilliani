@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Eye, Repeat } from 'lucide-react';
+import { Heart, Eye } from 'lucide-react';
 import { useStore, formatPrice } from '../context/StoreContext';
 
 export default function ProductCard({ product, onQuickView }) {
@@ -22,6 +22,7 @@ export default function ProductCard({ product, onQuickView }) {
             src={hovered && product.hover ? product.hover : product.image}
             alt={product.name}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         </div>
@@ -32,10 +33,11 @@ export default function ProductCard({ product, onQuickView }) {
           </span>
         )}
 
-        {/* hover action rail */}
-        <div className="absolute right-3 top-3 flex flex-col gap-2 opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+        {/* Action rail: always visible on touch (<md), fades in on hover for desktop.
+            Fixes audit F1 where these were unreachable on phones. */}
+        <div className="absolute right-3 top-3 flex flex-col gap-2 transition-all duration-300 md:opacity-0 md:translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0">
           <IconButton
-            label="У бажане"
+            label={liked ? 'Прибрати з бажаного' : 'Додати в бажане'}
             active={liked}
             onClick={(e) => { e.preventDefault(); toggleWishlist(product); }}
           >
@@ -43,9 +45,6 @@ export default function ProductCard({ product, onQuickView }) {
           </IconButton>
           <IconButton label="Швидкий перегляд" onClick={(e) => { e.preventDefault(); onQuickView?.(product); }}>
             <Eye className="h-4 w-4" />
-          </IconButton>
-          <IconButton label="Порівняти" onClick={(e) => e.preventDefault()}>
-            <Repeat className="h-4 w-4" />
           </IconButton>
         </div>
       </Link>
@@ -66,7 +65,7 @@ export default function ProductCard({ product, onQuickView }) {
         </div>
         <button
           onClick={() => addToCart(product)}
-          className="mt-3 text-[11px] uppercase tracking-label text-muted hover:text-ink transition-colors"
+          className="mt-3 min-h-[44px] w-full border border-line text-[11px] uppercase tracking-label text-ink transition-colors hover:bg-ink hover:text-ivory"
         >
           Додати в кошик
         </button>
@@ -81,7 +80,7 @@ function IconButton({ children, label, onClick, active }) {
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`grid h-9 w-9 place-items-center bg-ivory/95 backdrop-blur border border-line transition-colors hover:bg-ink hover:text-ivory ${active ? 'text-mauve' : 'text-ink'}`}
+      className={`grid h-10 w-10 place-items-center bg-ivory/95 backdrop-blur border border-line transition-colors hover:bg-ink hover:text-ivory ${active ? 'text-mauve' : 'text-ink'}`}
     >
       {children}
     </button>
