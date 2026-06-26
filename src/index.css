@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-ivory text-ink font-body antialiased;
+}
+
+/* Reusable label / eyebrow */
+.eyebrow {
+  @apply font-body uppercase tracking-label text-[11px] text-muted;
+}
+
+/* Primary button: sharp edges, invert on hover */
+.btn {
+  @apply inline-flex items-center justify-center bg-ink text-ivory font-body uppercase tracking-[0.14em]
+         text-[12px] px-8 py-3.5 border border-ink transition-colors duration-300
+         hover:bg-transparent hover:text-ink;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center bg-transparent text-ink font-body uppercase tracking-[0.14em]
+         text-[12px] px-8 py-3.5 border border-ink transition-colors duration-300
+         hover:bg-ink hover:text-ivory;
+}
+.btn-light {
+  @apply inline-flex items-center justify-center bg-ivory/90 text-ink font-body uppercase tracking-[0.14em]
+         text-[12px] px-8 py-3.5 border border-ivory transition-colors duration-300
+         hover:bg-transparent hover:text-ivory hover:border-ivory;
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
